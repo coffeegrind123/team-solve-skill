@@ -14,15 +14,16 @@ The scripts run the team. Start them, wait, and report. Don't do the task in thi
 
 | The user has | Command |
 |---|---|
-| a task, and a command that proves it | `team_solve.py run "<task>" --check "<command>"` |
-| a task whose words name the command ("go test ./... must pass") | `team_solve.py run "<task>"`: the planner takes it from there |
-| a task and a condition in words ("until X", "done when X") | `team_solve.py run "<task>" --until "<X, in their words>"` |
+| a task, and a command that proves it ("until pytest passes", "go test ./... must pass") | `team_solve.py run "<task>" --check "<command>"` |
+| a task, and a condition no command can prove ("until it covers every option") | `team_solve.py run "<task>" --until "<the condition, in their words>"` |
 | a task and nothing to check it with | `team_solve.py run "<task>"`: the planner finds a command, or a judge decides |
 | a contest problem with samples | `loop_solve.py run --keep-best --stress` in a folder with `task.md` and `tests/N.in` + `tests/N.out` |
 | a math or multiple-choice question | `loop_solve.py run --spec aime\|math500\|gpqa\|hle` in a folder with `task.md` |
 | an earlier run to continue, inspect or stop | `team_solve.py resume`, `status`, `logs` or `stop` |
 
 Add `--dir <project>` to every command: the project's root, or the subfolder the task is about. For a contest problem, make a new folder and copy the samples from the statement exactly; don't add tests of your own. For a demo, copy `${CLAUDE_SKILL_DIR}/assets/task.md` there and the `.in` and `.out` files beside it into `tests/`.
+
+The user doesn't need to know any option: pick them from what they say. "Keep it cheap" is `--attempts 1`, and "stop after 2 hours" is `--max-hours 2`.
 
 Read `references/options.md` if the user asks for a budget, other models, more attempts, `--fanout`, or a check that already fails before the run.
 
