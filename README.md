@@ -21,16 +21,22 @@ Needs the Claude Code CLI (logged in), Python 3.10+, git and bash, on Linux or W
 
 ## Use
 
-Ask in Claude Code:
+In Claude Code, type `/team-solve` and what you want, in plain words:
 
 ```
-team-solve until pytest passes
-have the team fix this bug
-solve this Codeforces problem with the team
-resume the team run
+/team-solve fix the login bug, done when pytest passes
+/team-solve write docs/setup.md until it covers Linux and WSL
+/team-solve solve the Codeforces problem in problem.txt
 ```
 
-Or run the script directly:
+Claude picks the options, starts the run in the background and reports when it ends. Say how
+to tell the work is done, with a command if there is one: without it, a model may have to
+judge the result, which is weaker proof.
+
+Limits and follow-ups are plain words too: "keep it cheap", "don't use Fable", "stop after 2
+hours", "how is it going?", "stop it", "resume it".
+
+You can also run the script directly:
 
 ```bash
 python3 ~/.claude/skills/team-solve/scripts/team_solve.py run "<task>" --check "<command>" --dir <project>
