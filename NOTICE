@@ -1,0 +1,35 @@
+team-solve
+
+scripts/team_solve.py, harness.py and prompts.py are adapted from Memdoor's
+built-in workflows team-solve and team-solve-fanout, and assets/ is the sample
+from examples/workflows/team-solve (https://github.com/guregodevo/memdoor).
+Memdoor is Copyright 2026 guregodevo (the maintainer of Memdoor), licensed under
+the Apache License, Version 2.0; see LICENSE.txt. Changes: the workflow engine
+and its bash steps were rewritten in Python, roles run as `claude -p`, one
+repair became a loop of rounds with a manager, and each role has its own model.
+
+scripts/loop_engine.py, loop_parse.py, loop_prompts.py and the sample runner in
+loop_samples.py are taken from GVS5H (https://github.com/slee-persis/GVS5H,
+codebase/v2-current/escalation at b4cc2f734a28fdab6c37af48e612c4d9e40a7a20). The
+exact sample check in loop_samples.py and the parity scenarios in test_loop.py
+are adapted from Memdoor. GVS5H's code is under this license:
+
+    MIT License
+    Copyright (c) 2026 Persis Capital Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this
+    software and associated documentation files (the "Software"), to deal in the Software
+    without restriction, including without limitation the rights to use, copy, modify,
+    merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to the following
+    conditions:
+
+    The above copyright notice and this permission notice shall be included in all copies
+    or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+    INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+    PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+    HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+    THE USE OR OTHER DEALINGS IN THE SOFTWARE.
